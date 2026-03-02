@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的名片</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Tesseract.js OCR -->
+    <script src='https://unpkg.com/tesseract.js@4.1.1/dist/tesseract.min.js'></script>
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">我的名片</h1>
+        
+        <!-- 微信环境提示 -->
+        <div class="wechat-tips" id="wechatTips" style="display: none;">
+            <div class="wechat-tips-content">
+                <span>💡 在微信中使用体验更佳</span>
+                <button class="btn-wechat-share" id="btnWechatShare">分享给好友</button>
+            </div>
+        </div>
+
+        <!-- 访客模式提示（查看他人名片时） -->
+        <div class="visitor-banner" id="visitorBanner" style="display: none;">
+            <div class="visitor-banner-content">
+                <p>👋 你正在查看 <strong id="visitorTargetName">好友</strong> 的名片</p>
+                <div class="visitor-actions">
+                    <button class="btn-create-mine" id="btnCreateMine">✨ 创建我的名片</button>
+                    <button class="btn-add-friend-system" id="btnAddFriendSystem">+ 加为好友</button>
+                    <button class="btn-back-home" onclick="backToHome()">返回我的名片</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 上半部分：名片和信息 -->
+        <div class="top-section">
+            <!-- 左侧：名片展示 -->
+            <div class="card-section">
+                <div class="card-preview" id="cardPreview">
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>点击上传名片</p>
+                        <p class="upload-hint">支持 JPG、PNG 格式</p>
+                    </div>
+                    <img id="cardImage" alt="名片预览" style="display: none;">
+                    <button class="btn-change-photo" id="btnChangePhoto" style="display: none;">更换名片</button>
+                    
+                    <!-- OCR识别中提示 -->
+                    <div class="ocr-loading" id="ocrLoading" style="display: none;">
+                        <div class="ocr-spinner"></div>
+                        <p>正在识别名片内容...</p>
+                    </div>
+                </div>
+                <input type="file" id="cardUpload" accept="image/*" hidden>
+                
+                <!-- OCR识别按钮 -->
+                <button class="btn-ocr" id="btnOcr" style="display: none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    识别名片内容
+                </button>
+                
+                <!-- 分享按钮区域 -->
+                <div class="share-section">
+                    <button class="btn-share" id="btnShare">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        分享名片
+                    </button>
+                    
+                    <!-- 微信分享按钮（仅在微信环境显示） -->
+                    <button class="btn-wechat-share-main" id="btnWechatShareMain" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.032zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
+                        </svg>
+                        微信分享
+                    </button>
+                </div>
+            </div>
+
+            <!-- 右侧：个人信息编辑 -->
+            <div class="info-section">
+                <div class="section-tabs">
+                    <button class="tab-btn active" data-tab="info">个人信息</button>
+                    <button class="tab-btn" data-tab="friends">名片好友 <span class="badge" id="friendCount">0</span></button>
+                </div>
+                
+                <!-- 个人信息标签页 -->
+                <div class="tab-content active" id="tabInfo">
+                    <form id="infoForm">
+                        <div class="form-group">
+                            <label for="name">姓名</label>
+                            <input type="text" id="name" placeholder="请输入姓名">
+                        </div>
+                        <div class="form-group">
+                            <label for="title">职位</label>
+                            <input type="text" id="title" placeholder="请输入职位">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">公司</label>
+                            <input type="text" id="company" placeholder="请输入公司名称">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">邮箱</label>
+                            <input type="email" id="email" placeholder="请输入邮箱">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">电话</label>
+                            <input type="tel" id="phone" placeholder="请输入电话">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">所在地</label>
+                            <input type="text" id="location" placeholder="请输入所在城市">
+                        </div>
+                        <div class="form-group">
+                            <label for="website">个人网站</label>
+                            <input type="url" id="website" placeholder="https://example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="bio">个人简介</label>
+                            <textarea id="bio" rows="3" placeholder="简单介绍一下自己..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="wechatId">微信号（可选）</label>
+                            <input type="text" id="wechatId" placeholder="方便他人通过微信联系你">
+                        </div>
+                        <button type="submit" class="btn-save">保存信息</button>
+                    </form>
+                </div>
+                
+                <!-- 好友标签页 -->
+                <div class="tab-content" id="tabFriends">
+                    <div class="friends-header">
+                        <button class="btn-add-friend" id="btnAddFriend">+ 添加名片好友</button>
+                    </div>
+                    <div class="friends-list" id="friendsList">
+                        <!-- 好友列表 -->
+                    </div>
+                    <div class="empty-state-friends" id="emptyFriends" style="display: none;">
+                        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <p>还没有名片好友</p>
+                        <p class="empty-hint">添加好友后可以方便地查看对方名片</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 下半部分：职业经历 -->
+        <div class="experience-section">
+            <div class="section-header">
+                <h2>职业经历</h2>
+                <button class="btn-add" id="btnAddExperience">+ 添加经历</button>
+            </div>
+            
+            <div class="experience-list" id="experienceList">
+                <!-- 经历项目会动态添加到这里 -->
+            </div>
+            
+            <div class="empty-state" id="emptyState">
+                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <p>还没有添加职业经历</p>
+                <p class="empty-hint">点击上方按钮添加你的第一份工作经历</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分享弹窗 -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content share-modal">
+            <div class="modal-header">
+                <h3>分享我的名片</h3>
+                <button class="btn-close" id="btnCloseShareModal">&times;</button>
+            </div>
+            <div class="share-content">
+                <div class="qr-section">
+                    <div id="qrcode"></div>
+                    <p class="qr-hint">扫描二维码查看名片</p>
+                </div>
+                <div class="share-link-section">
+                    <label>分享链接</label>
+                    <div class="link-box">
+                        <input type="text" id="shareLink" readonly>
+                        <button class="btn-copy" id="btnCopyLink">复制</button>
+                    </div>
+                </div>
+                <div class="share-id-section">
+                    <label>我的名片ID</label>
+                    <div class="share-id-box">
+                        <span id="myShareId">--</span>
+                        <button class="btn-copy-small" id="btnCopyId">复制</button>
+                    </div>
+                    <p class="share-tip">好友可以通过ID搜索添加你为好友</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加好友弹窗 -->
+    <div class="modal" id="addFriendModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加名片好友</h3>
+                <button class="btn-close" id="btnCloseAddFriend">&times;</button>
+            </div>
+            <div class="add-friend-content">
+                <p class="add-friend-tip">添加名片好友后，可以方便地查看对方的名片信息</p>
+                <div class="add-friend-tabs">
+                    <button class="tab-btn-small active" data-tab="byId">通过ID添加</button>
+                    <button class="tab-btn-small" data-tab="scan">扫码添加</button>
+                </div>
+                
+                <!-- 通过ID添加 -->
+                <div class="add-friend-tab-content active" id="tabById">
+                    <div class="form-group">
+                        <label for="friendIdInput">输入对方名片ID</label>
+                        <input type="text" id="friendIdInput" placeholder="例如: ABC123">
+                    </div>
+                    <button class="btn-search" id="btnSearchFriend">搜索</button>
+                    <div class="search-result" id="searchResult"></div>
+                </div>
+                
+                <!-- 扫码添加 -->
+                <div class="add-friend-tab-content" id="tabScan">
+                    <div class="scan-area">
+                        <div class="scan-placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                                <rect x="9" y="9" width="6" height="6"></rect>
+                                <line x1="9" y1="1" x2="9" y2="4"></line>
+                                <line x1="15" y1="1" x2="15" y2="4"></line>
+                                <line x1="9" y1="20" x2="9" y2="23"></line>
+                                <line x1="15" y1="20" x2="15" y2="23"></line>
+                                <line x1="20" y1="9" x2="23" y2="9"></line>
+                                <line x1="20" y1="14" x2="23" y2="14"></line>
+                                <line x1="1" y1="9" x2="4" y2="9"></line>
+                                <line x1="1" y1="14" x2="4" y2="14"></line>
+                            </svg>
+                            <p>模拟扫码功能</p>
+                            <p class="scan-hint">在实际应用中可调用摄像头扫码</p>
+                        </div>
+                        <div class="form-group">
+                            <label>或粘贴分享链接</label>
+                            <input type="text" id="scanLinkInput" placeholder="https://...">
+                        </div>
+                        <button class="btn-confirm" id="btnParseLink">解析链接</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 查看好友名片弹窗 -->
+    <div class="modal" id="viewCardModal">
+        <div class="modal-content view-card-modal">
+            <div class="modal-header">
+                <h3>好友名片</h3>
+                <button class="btn-close" id="btnCloseViewCard">&times;</button>
+            </div>
+            <div class="view-card-content" id="viewCardContent">
+                <!-- 好友名片内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- OCR结果确认弹窗 -->
+    <div class="modal" id="ocrModal">
+        <div class="modal-content ocr-modal">
+            <div class="modal-header">
+                <h3>识别结果确认</h3>
+                <button class="btn-close" id="btnCloseOcr">&times;</button>
+            </div>
+            <div class="ocr-content">
+                <p class="ocr-tip">请确认识别结果，如有误请手动修正：</p>
+                <div class="ocr-result-form">
+                    <div class="form-group">
+                        <label>姓名</label>
+                        <input type="text" id="ocrName">
+                    </div>
+                    <div class="form-group">
+                        <label>职位</label>
+                        <input type="text" id="ocrTitle">
+                    </div>
+                    <div class="form-group">
+                        <label>公司</label>
+                        <input type="text" id="ocrCompany">
+                    </div>
+                    <div class="form-group">
+                        <label>电话</label>
+                        <input type="text" id="ocrPhone">
+                    </div>
+                    <div class="form-group">
+                        <label>邮箱</label>
+                        <input type="text" id="ocrEmail">
+                    </div>
+                    <div class="form-group">
+                        <label>地址</label>
+                        <input type="text" id="ocrAddress">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-cancel" id="btnOcrCancel">取消</button>
+                    <button class="btn-confirm" id="btnOcrConfirm">确认填入</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加/编辑经历弹窗 -->
+    <div class="modal" id="experienceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加职业经历</h3>
+                <button class="btn-close" id="btnCloseModal">&times;</button>
+            </div>
+            <form id="experienceForm">
+                <input type="hidden" id="experienceId">
+                <div class="form-group">
+                    <label for="expCompany">公司名称 *</label>
+                    <input type="text" id="expCompany" required placeholder="请输入公司名称">
+                </div>
+                <div class="form-group">
+                    <label for="expPosition">职位 *</label>
+                    <input type="text" id="expPosition" required placeholder="请输入职位名称">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expStartDate">开始时间 *</label>
+                        <input type="month" id="expStartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expEndDate">结束时间</label>
+                        <input type="month" id="expEndDate">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="expCurrent"> 至今
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="expDescription">工作描述</label>
+                    <textarea id="expDescription" rows="4" placeholder="描述你的工作职责和成就..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="btnCancel">取消</button>
+                    <button type="submit" class="btn-confirm">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 微信分享引导弹窗 -->
+    <div class="modal wechat-guide-modal" id="wechatGuideModal">
+        <div class="modal-content">
+            <div class="wechat-guide-content">
+                <div class="wechat-guide-arrow">👆</div>
+                <p>点击右上角菜单</p>
+                <p>分享给好友或朋友圈</p>
+                <button class="btn-confirm" onclick="closeWechatGuide()">我知道了</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 创建名片引导弹窗 -->
+    <div class="modal create-card-modal" id="createCardModal">
+        <div class="modal-content">
+            <div class="create-card-content">
+                <div class="create-card-icon">✨</div>
+                <h3>创建你的名片</h3>
+                <p>查看完 <strong id="createCardTargetName">好友</strong> 的名片后<br>你也可以创建属于自己的名片</p>
+                <div class="create-card-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">📇</span>
+                        <span>上传名片照片</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">👥</span>
+                        <span>添加名片好友</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📤</span>
+                        <span>分享给他人</span>
+                    </div>
+                </div>
+                <button class="btn-create-confirm" onclick="confirmCreateCard()">立即创建</button>
+                <button class="btn-create-cancel" onclick="closeCreateCardModal()">稍后再说</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

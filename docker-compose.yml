@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  business-card:
+    build: .
+    container_name: business-card-app
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    # 如果需要使用 HTTPS，可以取消下面的注释并配置证书
+    # volumes:
+    #   - ./ssl:/etc/nginx/ssl:ro
+
+  # 可选：使用 Caddy 作为反向代理（自动 HTTPS）
+  # caddy:
+  #   image: caddy:alpine
+  #   container_name: business-card-caddy
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #     - caddy_config:/config
+  #   depends_on:
+  #     - business-card
+  #   restart: unless-stopped
+
+# volumes:
+#   caddy_data:
+#   caddy_config:

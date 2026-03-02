@@ -1,0 +1,16 @@
+# Jekyll 配置（用于 GitHub Pages）
+title: 我的名片
+description: 在线名片管理系统
+
+# 忽略文件
+exclude:
+  - README.md
+  - DEPLOY.md
+  - Dockerfile
+  - docker-compose.yml
+  - nginx.conf
+  - Caddyfile
+  - .github/
+
+# 设置根目录（如果是项目页面，取消下面的注释并修改）
+# baseurl: /your-repo-name

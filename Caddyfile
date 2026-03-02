@@ -1,0 +1,15 @@
+# Caddy 配置示例（用于自动 HTTPS）
+# 请将 your-domain.com 替换为你的实际域名
+
+your-domain.com {
+    reverse_proxy business-card:80
+    
+    # 启用 gzip
+    encode gzip
+    
+    # 日志
+    log {
+        output file /var/log/caddy/access.log
+        format json
+    }
+}

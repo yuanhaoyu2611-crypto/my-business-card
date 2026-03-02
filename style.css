@@ -1,0 +1,1701 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-title {
+    text-align: center;
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* 本地文件警告 */
+.local-file-warning {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.warning-content {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 450px;
+    text-align: center;
+    animation: slideIn 0.3s ease;
+}
+
+.warning-content h3 {
+    color: #e74c3c;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.warning-content p {
+    color: #666;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.warning-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn-deploy {
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-deploy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-dismiss {
+    padding: 12px 24px;
+    background: transparent;
+    color: #999;
+    border: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-dismiss:hover {
+    color: #666;
+}
+
+/* 微信欢迎提示 */
+.wechat-welcome {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9998;
+    animation: slideDown 0.5s ease;
+}
+
+.welcome-content {
+    background: linear-gradient(135deg, #07C160 0%, #05a350 100%);
+    color: #fff;
+    padding: 20px 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(7, 193, 96, 0.3);
+}
+
+.welcome-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.welcome-content p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.welcome-tip {
+    font-size: 0.9rem !important;
+    opacity: 0.9;
+    font-weight: normal !important;
+}
+
+.welcome-content button {
+    margin-top: 15px;
+    padding: 8px 20px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.welcome-content button:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* 微信提示条 */
+.wechat-tips {
+    background: linear-gradient(135deg, #07C160 0%, #05a350 100%);
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    color: #fff;
+}
+
+.wechat-tips-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.wechat-tips span {
+    font-size: 0.95rem;
+}
+
+.btn-wechat-share {
+    padding: 8px 16px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.btn-wechat-share:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* 微信分享引导弹窗 */
+.wechat-guide-modal .modal-content {
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+}
+
+.wechat-guide-content {
+    color: #fff;
+    padding: 40px;
+}
+
+.wechat-guide-arrow {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.wechat-guide-content p {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.wechat-guide-content .btn-confirm {
+    margin-top: 30px;
+    background: #07C160;
+}
+
+/* 访客横幅 */
+.visitor-banner {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 16px;
+    padding: 20px 25px;
+    margin-bottom: 25px;
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+}
+
+.visitor-banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.visitor-banner p {
+    font-size: 1.1rem;
+}
+
+.visitor-banner strong {
+    font-weight: 600;
+}
+
+.visitor-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-create-mine {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-create-mine:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+}
+
+.btn-add-friend-system {
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-add-friend-system:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.btn-back-home {
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-back-home:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* 创建名片弹窗 */
+.create-card-modal .modal-content {
+    max-width: 400px;
+}
+
+.create-card-content {
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.create-card-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.create-card-content h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.create-card-content > p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.create-card-features {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.feature-icon {
+    font-size: 1.8rem;
+}
+
+.btn-create-confirm {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 12px;
+}
+
+.btn-create-confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-create-cancel {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: #999;
+    border: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-create-cancel:hover {
+    color: #666;
+}
+
+/* 上半部分布局 */
+.top-section {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* 名片区域 */
+.card-section {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.card-preview {
+    position: relative;
+    border: 2px dashed #ddd;
+    border-radius: 15px;
+    overflow: hidden;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card-preview:hover {
+    border-color: #667eea;
+    background: #f8f9ff;
+}
+
+.card-preview.has-image {
+    border-style: solid;
+    border-color: #e0e0e0;
+    cursor: default;
+}
+
+.card-preview.has-image:hover {
+    background: #fff;
+}
+
+.upload-placeholder {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+}
+
+.upload-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.upload-placeholder p {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.upload-hint {
+    font-size: 0.85rem !important;
+    color: #bbb;
+}
+
+#cardImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 280px;
+}
+
+.btn-change-photo {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn-change-photo:hover {
+    background: rgba(0,0,0,0.9);
+}
+
+/* OCR加载动画 */
+.ocr-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.ocr-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.ocr-loading p {
+    color: #667eea;
+    font-weight: 500;
+}
+
+/* OCR按钮 */
+.btn-ocr {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-ocr:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-ocr svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* 分享区域 */
+.share-section {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-share {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-share:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(17, 153, 142, 0.4);
+}
+
+.btn-share svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* 微信分享按钮 */
+.btn-wechat-share-main {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #07C160 0%, #05a350 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-wechat-share-main:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(7, 193, 96, 0.4);
+}
+
+.btn-wechat-share-main svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* 个人信息区域 */
+.info-section {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+/* 标签页 */
+.section-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.tab-btn {
+    padding: 12px 20px;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #888;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.tab-btn:hover {
+    color: #667eea;
+}
+
+.tab-btn.active {
+    color: #667eea;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 3px 3px 0 0;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    background: #e74c3c;
+    color: #fff;
+    font-size: 0.75rem;
+    border-radius: 11px;
+    margin-left: 5px;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e8e8e8;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.btn-save {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* 好友区域 */
+.friends-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.btn-add-friend {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-add-friend:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.friends-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.friend-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9ff;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.friend-item:hover {
+    background: #eef0ff;
+    transform: translateX(5px);
+}
+
+.friend-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.friend-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.friend-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.friend-position {
+    font-size: 0.85rem;
+    color: #888;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.friend-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-view-card,
+.btn-remove-friend {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-view-card {
+    background: #667eea;
+    color: #fff;
+}
+
+.btn-view-card:hover {
+    background: #5a6fd6;
+}
+
+.btn-remove-friend {
+    background: #ffe3e3;
+    color: #e74c3c;
+}
+
+.btn-remove-friend:hover {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.empty-state-friends {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.empty-state-friends .empty-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+
+/* 职业经历区域 */
+.experience-section {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.section-header h2 {
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.btn-add {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* 经历列表 */
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.experience-item {
+    position: relative;
+    padding: 25px;
+    background: #f8f9ff;
+    border-radius: 15px;
+    border-left: 4px solid #667eea;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.experience-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.exp-company {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.exp-position {
+    font-size: 1rem;
+    color: #667eea;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+.exp-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-edit {
+    background: #e3e7ff;
+    color: #667eea;
+}
+
+.btn-edit:hover {
+    background: #667eea;
+    color: #fff;
+}
+
+.btn-delete {
+    background: #ffe3e3;
+    color: #e74c3c;
+}
+
+.btn-delete:hover {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.exp-date {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.exp-date::before {
+    content: '📅';
+}
+
+.exp-description {
+    color: #666;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+/* 空状态 */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.empty-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.empty-hint {
+    font-size: 0.9rem !important;
+    color: #bbb;
+}
+
+/* 弹窗 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideIn 0.3s ease;
+}
+
+.share-modal {
+    max-width: 420px;
+}
+
+.view-card-modal {
+    max-width: 450px;
+}
+
+.ocr-modal {
+    max-width: 450px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.modal-header h3 {
+    font-size: 1.3rem;
+    color: #333;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #999;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.btn-close:hover {
+    color: #333;
+}
+
+.modal form {
+    padding: 25px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #666;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    width: auto;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-cancel {
+    background: #f0f0f0;
+    color: #666;
+}
+
+.btn-cancel:hover {
+    background: #e0e0e0;
+}
+
+.btn-confirm {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+}
+
+.btn-confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* 分享弹窗内容 */
+.share-content {
+    padding: 25px;
+}
+
+.qr-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+#qrcode img {
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.qr-hint {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.share-link-section,
+.share-id-section {
+    margin-bottom: 20px;
+}
+
+.share-link-section label,
+.share-id-section label {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.link-box {
+    display: flex;
+    gap: 10px;
+}
+
+.link-box input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #e8e8e8;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    background: #f8f9ff;
+}
+
+.btn-copy {
+    padding: 12px 20px;
+    background: #667eea;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.btn-copy:hover {
+    background: #5a6fd6;
+}
+
+.share-id-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: #f8f9ff;
+    border: 2px solid #e8e8e8;
+    border-radius: 10px;
+}
+
+.share-id-box span {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #667eea;
+    font-family: monospace;
+}
+
+.btn-copy-small {
+    padding: 6px 12px;
+    background: #e3e7ff;
+    color: #667eea;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-copy-small:hover {
+    background: #667eea;
+    color: #fff;
+}
+
+.share-tip {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #999;
+}
+
+/* 添加好友弹窗 */
+.add-friend-content {
+    padding: 25px;
+}
+
+.add-friend-tip {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.add-friend-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.tab-btn-small {
+    padding: 10px 16px;
+    background: none;
+    border: none;
+    font-size: 0.9rem;
+    color: #888;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.tab-btn-small.active {
+    color: #667eea;
+}
+
+.tab-btn-small.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #667eea;
+    border-radius: 3px 3px 0 0;
+}
+
+.add-friend-tab-content {
+    display: none;
+}
+
+.add-friend-tab-content.active {
+    display: block;
+}
+
+.btn-search {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.search-result {
+    margin-top: 20px;
+}
+
+.found-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #f8f9ff;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.found-user-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.found-user-info {
+    flex: 1;
+}
+
+.found-user-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.found-user-position {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.btn-add-found {
+    padding: 10px 20px;
+    background: #27ae60;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-add-found:hover {
+    background: #219a52;
+}
+
+.scan-area {
+    text-align: center;
+}
+
+.scan-placeholder {
+    padding: 40px 20px;
+    border: 2px dashed #ddd;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    color: #999;
+}
+
+.scan-placeholder svg {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.scan-hint {
+    font-size: 0.85rem;
+    color: #bbb;
+    margin-top: 8px;
+}
+
+/* 查看好友名片弹窗 */
+.view-card-content {
+    padding: 25px;
+}
+
+.view-card-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.view-card-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.view-card-basic h4 {
+    font-size: 1.4rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.view-card-basic p {
+    color: #667eea;
+    font-weight: 500;
+}
+
+.view-card-info {
+    display: grid;
+    gap: 15px;
+}
+
+.view-card-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.view-card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #f0f0ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.view-card-icon svg {
+    width: 18px;
+    height: 18px;
+    color: #667eea;
+}
+
+.view-card-detail label {
+    font-size: 0.85rem;
+    color: #888;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.view-card-detail span {
+    color: #333;
+    font-weight: 500;
+}
+
+.view-card-bio {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9ff;
+    border-radius: 10px;
+}
+
+.view-card-bio label {
+    font-size: 0.85rem;
+    color: #888;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.view-card-bio p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.view-card-experiences {
+    margin-top: 20px;
+}
+
+.view-card-experiences h5 {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.view-exp-item {
+    padding: 15px;
+    background: #f8f9ff;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.view-exp-company {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.view-exp-position {
+    font-size: 0.9rem;
+    color: #667eea;
+    margin-bottom: 4px;
+}
+
+.view-exp-date {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* OCR结果弹窗 */
+.ocr-content {
+    padding: 25px;
+}
+
+.ocr-tip {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.ocr-result-form .form-group {
+    margin-bottom: 15px;
+}
+
+.ocr-result-form label {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.ocr-result-form input {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 900px) {
+    .top-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    .visitor-banner-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .visitor-actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 15px;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+    }
+    
+    .card-section,
+    .info-section,
+    .experience-section {
+        padding: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .exp-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .exp-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .view-card-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .friend-item {
+        flex-wrap: wrap;
+    }
+    
+    .friend-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 10px;
+    }
+    
+    .wechat-tips-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .add-friend-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .visitor-actions {
+        width: 100%;
+    }
+    
+    .btn-create-mine,
+    .btn-add-friend-system,
+    .btn-back-home {
+        flex: 1;
+        min-width: 120px;
+    }
+    
+    .create-card-features {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* 保存成功提示 */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #333;
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 1rem;
+    z-index: 2000;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast.success {
+    background: #27ae60;
+}
+
+.toast.error {
+    background: #e74c3c;
+}
